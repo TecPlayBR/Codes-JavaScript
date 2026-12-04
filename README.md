@@ -1,0 +1,4 @@
+# FUNÇÃO DO REPOSITÓRIO
+
+Pessoal esse rep é bem simples, foi baseado em estudos do JavaScript que encontrei em meus HDs e resolvi deixar aqui como forma pública para consulta e aprendizado, vocês devem encontrar documentações e informações assim como 2 projetinhos bem simples que eu fiz, eu havia criada uma lâmpada como parte de projeto e estudos no Senac, porém não encontrei ainda, mas quando encontrar que sei que tem mais coisas com JavaScript venho atualizar esse repositório e também melhorar a interface desses projetos hahaha
+Fora isso o design da página de aprendizado públicada eu fiz com Copilot porque eu odeio design e não me dou muito bem com essas coisas, tentei propor uma design simples e fácil de navegar passando de forma mais fácil pelos conteúdos organizados de acordo com cada aula de JavaScript que eu tive, são exemplos bem básicos mas que assim como foi pra mim, pra quem ta aprendendo pode ser útil ou enfim use como quiser
