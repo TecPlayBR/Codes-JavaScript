@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda operadores, comparações e estruturas condicionais em JavaScript.">
+    <title>Operadores e condições | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html" aria-current="page">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / Operadores e condições</p>
+            <h1>Operadores e condições</h1>
+            <p class="lesson-intro">Operadores calculam valores e comparam informações. Condições deixam o programa escolher quais instruções executar.</p>
+
+            <section aria-labelledby="operadores">
+                <h2 id="operadores">Operadores comuns</h2>
+                <p>Os operadores aritméticos incluem <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> e <code>%</code> (resto da divisão). Para comparar valores, use <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> e <code>&lt;=</code>.</p>
+                <p>Para testar igualdade, prefira <code>===</code> e <code>!==</code>. Eles comparam sem converter automaticamente os tipos. Por exemplo, <code>5 === "5"</code> resulta em <code>false</code>.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Experimente as comparações</span>
+                    <pre><code>const a = 10;
+const b = 5;
+
+console.log(a + b);
+console.log(a % b);
+console.log(a > b);
+console.log(5 === "5");</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="logica">
+                <h2 id="logica">Combinar condições</h2>
+                <p><code>&amp;&amp;</code> significa “e”: ambas as condições precisam ser verdadeiras. <code>||</code> significa “ou”: basta uma ser verdadeira. <code>!</code> inverte um valor booleano.</p>
+                <pre><code>const temIngresso = true;
+const idade = 20;
+
+console.log(temIngresso && idade >= 18); // true</code></pre>
+            </section>
+
+            <section aria-labelledby="if-else">
+                <h2 id="if-else">Escolhas com if e else</h2>
+                <p><code>if</code> executa o primeiro bloco quando a condição é verdadeira. <code>else if</code> verifica outra condição; <code>else</code> cobre os demais casos.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Altere a nota e execute</span>
+                    <pre><code>const nota = 8;
+
+if (nota >= 7) {
+  console.log("Aprovado");
+} else if (nota >= 5) {
+  console.log("Recuperação");
+} else {
+  console.log("Reprovado");
+}</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="switch">
+                <h2 id="switch">Quando usar switch</h2>
+                <p><code>switch</code> é útil para comparar uma expressão com vários valores exatos. Use <code>break</code> para encerrar o caso escolhido; <code>default</code> trata os valores que não foram listados.</p>
+                <pre><code>const fruta = "maçã";
+
+switch (fruta) {
+  case "maçã":
+    console.log("Escolheu maçã");
+    break;
+  case "banana":
+    console.log("Escolheu banana");
+    break;
+  default:
+    console.log("Fruta não cadastrada");
+}</code></pre>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_01/index.html"><span><span class="pager-label">Lição anterior</span>Fundamentos</span></a>
+                <a href="../JavaScript_03/index.html"><span><span class="pager-label">Próxima lição</span>Repetições</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

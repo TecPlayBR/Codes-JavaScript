@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda a depurar erros e a trabalhar com operações assíncronas em JavaScript.">
+    <title>Erros e assincronicidade | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html" aria-current="page">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / Erros e assincronicidade</p>
+            <h1>Erros e assincronicidade</h1>
+            <p class="lesson-intro">Nem todo trabalho termina na mesma hora. Aprenda a tratar falhas e a esperar por operações como pedidos de rede.</p>
+
+            <section aria-labelledby="depurar">
+                <h2 id="depurar">Investigar problemas</h2>
+                <p>Quando algo não funciona, leia a mensagem e a linha indicada no Console do navegador. Use <code>console.log()</code> para inspecionar valores e confirme se os seletores, nomes e tipos são os esperados.</p>
+                <p>Erros comuns incluem escrever um nome diferente da variável declarada, esquecer parênteses ou tentar acessar uma propriedade de <code>null</code> ou <code>undefined</code>.</p>
+            </section>
+
+            <section aria-labelledby="try-catch">
+                <h2 id="try-catch">Tratar uma falha esperada</h2>
+                <p><code>try...catch</code> permite responder a erros que podem acontecer em uma operação. Trate o caso que você sabe como recuperar e mostre uma mensagem útil; não esconda erros sem explicar o que aconteceu.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Tente interpretar um texto inválido como JSON</span>
+                    <pre><code>try {
+  const dados = JSON.parse("{invalido}");
+  console.log(dados);
+} catch (erro) {
+  console.log("Não foi possível ler os dados.");
+}</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="async">
+                <h2 id="async">Aguardar com async e await</h2>
+                <p>Uma <code>Promise</code> representa o resultado futuro de uma operação. Marque uma função com <code>async</code> e use <code>await</code> dentro dela para esperar uma Promise de forma legível.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">A segunda mensagem aparece depois da espera</span>
+                    <pre><code>function esperar() {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 300);
+  });
+}
+
+async function mostrarMensagens() {
+  console.log("Começando");
+  await esperar();
+  console.log("A espera terminou");
+}
+
+await mostrarMensagens();</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="fetch">
+                <h2 id="fetch">Buscar dados com fetch</h2>
+                <p><code>fetch()</code> faz uma requisição de rede e retorna uma Promise. Verifique <code>response.ok</code>: respostas HTTP de erro, como 404, não rejeitam a Promise automaticamente.</p>
+                <pre><code>async function carregarDados() {
+  const resposta = await fetch("https://exemplo.com/dados");
+
+  if (!resposta.ok) {
+    throw new Error("A requisição falhou");
+  }
+
+  const dados = await resposta.json();
+  console.log(dados);
+}</code></pre>
+                <aside class="note">O endereço acima é ilustrativo. Para executar uma requisição real, use uma URL válida, conexão com a internet e um servidor que permita a origem da página. Um serviço pode bloquear a chamada por CORS; não é algo que JavaScript no navegador possa ignorar.</aside>
+            </section>
+
+            <section aria-labelledby="habitos">
+                <h2 id="habitos">Hábitos que ajudam</h2>
+                <ul>
+                    <li>Prefira nomes que expliquem o que uma variável ou função representa.</li>
+                    <li>Use <code>const</code> por padrão e <code>let</code> quando precisar reatribuir.</li>
+                    <li>Compare valores com <code>===</code>, a menos que uma conversão seja intencional.</li>
+                    <li>Divida tarefas maiores em funções pequenas e teste um exemplo de cada vez.</li>
+                    <li>Consulte a documentação do recurso quando encontrar algo novo.</li>
+                </ul>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_06/index.html"><span><span class="pager-label">Lição anterior</span>DOM e eventos</span></a>
+                <a href="../JavaScript_08/index.html"><span><span class="pager-label">Próxima lição</span>Google Maps</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

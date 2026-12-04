@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda a repetir instruções com for, while e for...of em JavaScript.">
+    <title>Repetições | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html" aria-current="page">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / Repetições</p>
+            <h1>Repetições</h1>
+            <p class="lesson-intro">Laços executam um bloco mais de uma vez. Escolha um tipo de repetição que deixe clara a condição de parada.</p>
+
+            <section aria-labelledby="for">
+                <h2 id="for">O laço for</h2>
+                <p>Use <code>for</code> quando a repetição depende de um contador. A estrutura tem três partes: valor inicial, condição para continuar e atualização do contador.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Conte de zero a quatro</span>
+                    <pre><code>for (let i = 0; i < 5; i++) {
+  console.log("Número:", i);
+}</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="while">
+                <h2 id="while">O laço while</h2>
+                <p><code>while</code> repete enquanto a condição for verdadeira. Atualize dentro do bloco qualquer valor que faça parte da condição, senão o laço pode nunca terminar.</p>
+                <pre><code>let tentativas = 0;
+
+while (tentativas < 3) {
+  console.log("Tentativa:", tentativas + 1);
+  tentativas++;
+}</code></pre>
+            </section>
+
+            <section aria-labelledby="for-of">
+                <h2 id="for-of">Percorrer uma lista</h2>
+                <p><code>for...of</code> percorre os valores de um array ou de outra coleção iterável. É uma opção simples quando você precisa do valor de cada item, sem controlar o índice.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Leia cada nome da lista</span>
+                    <pre><code>const nomes = ["Ana", "Caio", "Davi"];
+
+for (const nome of nomes) {
+  console.log("Olá,", nome);
+}</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="controle">
+                <h2 id="controle">Evite repetições infinitas</h2>
+                <p>Antes de executar um laço, confira se a condição pode se tornar falsa. <code>break</code> encerra o laço atual; <code>continue</code> pula para a próxima repetição. Use-os quando tornarem a lógica mais clara, não como substitutos de uma condição bem definida.</p>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_02/index.html"><span><span class="pager-label">Lição anterior</span>Operadores e condições</span></a>
+                <a href="../JavaScript_04/index.html"><span><span class="pager-label">Próxima lição</span>Funções</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda a carregar a Google Maps JavaScript API com importLibrary e usar marcadores avançados.">
+    <title>Google Maps com JavaScript | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html" aria-current="page">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <h1>Google Maps com JavaScript</h1>
+            <p class="lesson-intro">A Maps JavaScript API permite criar mapas interativos no navegador. Nesta lição, vamos carregá-la sob demanda, criar um mapa e colocar um marcador que pode ser movido.</p>
+
+            <section aria-labelledby="preparar">
+                <h2 id="preparar">Antes de começar</h2>
+                <p>No Google Cloud, crie ou escolha um projeto, ative a Maps JavaScript API, configure faturamento e gere uma chave de API. Para marcadores avançados, use um Map ID. A conta pode ter custos dependendo do uso e das regras atuais do Google Maps Platform.</p>
+                <aside class="note"><strong>Proteja a chave:</strong> uma chave usada no navegador pode ser vista por quem visita o site. Restrinja-a por HTTP referrer aos seus domínios e autorize somente as APIs necessárias, incluindo Maps JavaScript API. Não reutilize uma chave irrestrita nem cole uma chave real em um repositório público. A chave enviada junto ao pedido ficou exposta; se ela for ativa, gire-a no Google Cloud e aplique restrições antes de usar.</aside>
+                <p>Este projeto é HTML estático: aqui usamos <code>index.html</code>, não <code>index.php</code>. O carregador deve ficar na página que realmente precisa do mapa, não em todas as páginas do guia.</p>
+            </section>
+
+            <section aria-labelledby="carregar">
+                <h2 id="carregar">Carregar a API com importLibrary</h2>
+                <p>Adicione o carregador abaixo dentro do <code>&lt;head&gt;</code> da página que terá o mapa. Ele carrega a API uma vez e permite importar bibliotecas somente quando forem necessárias. Troque o texto <code>YOUR_API_KEY</code> pela chave restrita do seu projeto.</p>
+                <pre><code>&lt;script&gt;
+(g =&gt; {
+  var h, a, k, p = "The Google Maps JavaScript API";
+  var c = "google", l = "importLibrary", q = "__ib__";
+  var m = document, b = window;
+  b = b[c] || (b[c] = {});
+  var d = b.maps || (b.maps = {});
+  var r = new Set(), e = new URLSearchParams();
+  var u = () =&gt; h || (h = new Promise(async (f, n) =&gt; {
+    await (a = m.createElement("script"));
+    e.set("libraries", [...r] + "");
+    for (k in g) {
+      e.set(k.replace(/[A-Z]/g, t =&gt; "_" + t[0].toLowerCase()), g[k]);
+    }
+    e.set("callback", c + ".maps." + q);
+    a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
+    d[q] = f;
+    a.onerror = () =&gt; h = n(Error(p + " could not load."));
+    a.nonce = m.querySelector("script[nonce]")?.nonce || "";
+    m.head.append(a);
+  }));
+  d[l]
+    ? console.warn(p + " only loads once. Ignoring:", g)
+    : d[l] = (f, ...n) =&gt; r.add(f) &amp;&amp; u().then(() =&gt; d[l](f, ...n));
+})({ key: "YOUR_API_KEY", v: "weekly" });
+&lt;/script&gt;</code></pre>
+                <p>No app JavaScript, importe os recursos necessários com <code>google.maps.importLibrary()</code>. Neste exemplo, vamos carregar os recursos de mapa e marcador avançado para criar a experiência interativa.</p>
+            </section>
+
+            <section aria-labelledby="html-mapa">
+                <h2 id="html-mapa">Criar o espaço do mapa</h2>
+                <p>O mapa precisa de um elemento HTML com altura definida. Sem altura, ele pode existir, mas não aparecer na página.</p>
+                <pre><code>&lt;div id="map" aria-label="Mapa interativo"&gt;&lt;/div&gt;
+&lt;script src="script.js" defer&gt;&lt;/script&gt;
+
+&lt;style&gt;
+  #map {
+    width: 100%;
+    min-height: 360px;
+  }
+&lt;/style&gt;</code></pre>
+            </section>
+
+            <section aria-labelledby="inicializar">
+                <h2 id="inicializar">Inicializar mapa e marcador</h2>
+                <p>Este exemplo usa um Map ID de demonstração. Para um projeto publicado, substitua <code>DEMO_MAP_ID</code> pelo Map ID criado no Google Cloud. O marcador é arrastável e acessível por teclado; clicar nele remove o marcador e clicar no mapa o posiciona novamente.</p>
+                <pre><code>async function initMap() {
+  const { Map } = await google.maps.importLibrary("maps");
+  const { AdvancedMarkerElement } =
+    await google.maps.importLibrary("marker");
+
+  const center = {
+    lat: 37.39094933041195,
+    lng: -122.02503913145092
+  };
+  const mapElement = document.getElementById("map");
+
+  if (!mapElement) {
+    throw new Error('Elemento "#map" não encontrado.');
+  }
+
+  const map = new Map(mapElement, {
+    center,
+    zoom: 14,
+    mapId: "DEMO_MAP_ID"
+  });
+
+  const draggableMarker = new AdvancedMarkerElement({
+    map,
+    position: center,
+    gmpDraggable: true,
+    gmpClickable: true,
+    title: "Marcador arrastável. Clique para remover."
+  });
+
+  draggableMarker.addEventListener("gmp-click", () =&gt; {
+    draggableMarker.map = null;
+  });
+
+  map.addListener("click", (event) =&gt; {
+    if (!event.latLng) {
+      return;
+    }
+
+    draggableMarker.position = event.latLng;
+    draggableMarker.map = map;
+  });
+}
+
+initMap().catch((error) =&gt; {
+  console.error("Não foi possível iniciar o mapa:", error);
+});</code></pre>
+            </section>
+
+            <section aria-labelledby="problemas">
+                <h2 id="problemas">Se o mapa não aparecer</h2>
+                <ul>
+                    <li>Confira se a Maps JavaScript API está ativa e se o faturamento está configurado no projeto Google Cloud.</li>
+                    <li>Verifique se a chave permite a origem atual. Em desenvolvimento local, autorize o endereço e a porta que você está usando, como <code>http://localhost:5500/*</code>.</li>
+                    <li>Confirme que a chave tem restrição para Maps JavaScript API e que o Map ID existe.</li>
+                    <li>Abra o Console do navegador e leia o erro da API. Erros de chave, domínio, faturamento e API desativada costumam indicar qual configuração revisar.</li>
+                </ul>
+                <p>Referências oficiais: <a href="https://developers.google.com/maps/documentation/javascript/libraries">carregamento de bibliotecas</a>, <a href="https://developers.google.com/maps/documentation/javascript/advanced-markers/accessible-markers">marcadores acessíveis</a> e <a href="https://developers.google.com/maps/api-security-best-practices">segurança das chaves do Google Maps Platform</a>.</p>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_07/index.html"><span><span class="pager-label">Lição anterior</span>Erros e assincronicidade</span></a>
+                <a href="../index.html#licoes"><span><span class="pager-label">Fim da trilha</span>Ver todas as lições</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

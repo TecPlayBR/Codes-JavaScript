@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Introdução ao JavaScript, variáveis, tipos de valores e comentários.">
+    <title>Fundamentos de JavaScript | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal">
+            <a href="../index.html#licoes">Todas as lições</a>
+        </nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html" aria-current="page">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / Fundamentos</p>
+            <h1>Fundamentos de JavaScript</h1>
+            <p class="lesson-intro">JavaScript é uma linguagem de programação usada para dar comportamento a páginas web. Vamos começar guardando valores e observando o que o código faz.</p>
+
+            <section aria-labelledby="onde">
+                <h2 id="onde">Onde o JavaScript funciona</h2>
+                <p>No navegador, o JavaScript pode responder a ações, atualizar o conteúdo e conversar com serviços na internet. Também pode rodar fora do navegador, por exemplo com Node.js. O objeto <code>window</code> pertence ao ambiente do navegador, não à linguagem inteira.</p>
+                <p>Em um arquivo HTML, coloque o código entre as tags <code>&lt;script&gt;</code>. Em um arquivo separado, carregue-o com <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>. O atributo <code>defer</code> faz o navegador esperar até que o HTML seja lido antes de executar o arquivo.</p>
+            </section>
+
+            <section aria-labelledby="variaveis">
+                <h2 id="variaveis">Variáveis e valores</h2>
+                <p>Uma variável dá um nome a um valor. Use <code>const</code> quando não pretende atribuir outro valor à variável; use <code>let</code> quando precisa reatribuir. <code>var</code> existe em código antigo, mas tem regras de escopo diferentes e normalmente não é a primeira escolha em código novo.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Execute e veja a saída</span>
+                    <pre><code>const nome = "Lia";
+let pontos = 3;
+pontos = pontos + 2;
+
+console.log("Olá, " + nome);
+console.log("Pontos:", pontos);</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+                <p><code>const</code> impede que a variável receba outro valor, mas não torna imutável o conteúdo de um objeto ou array guardado nela. Vamos ver isso mais adiante.</p>
+            </section>
+
+            <section aria-labelledby="tipos">
+                <h2 id="tipos">Tipos básicos</h2>
+                <p>Os tipos dizem que espécie de valor está sendo usada:</p>
+                <ul>
+                    <li><code>string</code>: texto, como <code>"olá"</code>.</li>
+                    <li><code>number</code>: números inteiros ou decimais, como <code>42</code> e <code>3.14</code>.</li>
+                    <li><code>boolean</code>: verdadeiro ou falso, escrito <code>true</code> e <code>false</code>.</li>
+                    <li><code>undefined</code>: valor que ainda não foi definido.</li>
+                    <li><code>null</code>: ausência de valor indicada de propósito.</li>
+                </ul>
+                <p>Use <code>typeof</code> para conferir o tipo de muitos valores. Uma particularidade histórica da linguagem: <code>typeof null</code> retorna <code>"object"</code>, embora <code>null</code> não seja um objeto.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Consulte o tipo dos valores</span>
+                    <pre><code>const nome = "Lia";
+const idade = 28;
+const disponivel = true;
+
+console.log(typeof nome);
+console.log(typeof idade);
+console.log(typeof disponivel);</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="comentarios">
+                <h2 id="comentarios">Comentários</h2>
+                <p>Comentários são anotações ignoradas pelo JavaScript. Use <code>//</code> para uma linha e <code>/* ... */</code> para um trecho com várias linhas. Prefira explicar o motivo de uma decisão, em vez de repetir o que o código já deixa claro.</p>
+                <pre><code>// Uma linha
+const total = 10;
+
+/*
+  Um comentário pode ocupar
+  mais de uma linha.
+*/</code></pre>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_02/index.html">
+                    <span><span class="pager-label">Próxima lição</span>Operadores e condições</span>
+                </a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

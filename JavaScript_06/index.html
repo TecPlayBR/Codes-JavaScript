@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda a selecionar elementos do HTML e responder a eventos com JavaScript.">
+    <title>DOM e eventos | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html" aria-current="page">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / DOM e eventos</p>
+            <h1>DOM e eventos</h1>
+            <p class="lesson-intro">O navegador transforma o HTML em uma estrutura chamada DOM. Com JavaScript, você pode encontrar elementos e reagir a cliques, digitação e outras ações.</p>
+
+            <section aria-labelledby="selecionar">
+                <h2 id="selecionar">Encontrar um elemento</h2>
+                <p><code>document.querySelector()</code> encontra o primeiro elemento que corresponde a um seletor CSS. Use <code>textContent</code> para ler ou trocar o texto sem interpretar conteúdo como HTML.</p>
+                <pre><code>const titulo = document.querySelector("h1");
+
+if (titulo) {
+  console.log(titulo.textContent);
+}</code></pre>
+                <p>O teste evita acessar uma propriedade de <code>null</code> caso o seletor não encontre nenhum elemento.</p>
+            </section>
+
+            <section aria-labelledby="eventos">
+                <h2 id="eventos">Ouvir eventos</h2>
+                <p>Use <code>addEventListener()</code> para associar uma função a um evento. É mais flexível do que atribuir diretamente propriedades como <code>window.onload</code>, e permite registrar mais de um ouvinte.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Prepare o exemplo e depois teste o botão</span>
+                    <pre><code>const botao = document.querySelector("#demo-action");
+const mensagem = document.querySelector("#demo-feedback");
+
+botao.addEventListener("click", () => {
+  mensagem.textContent = "O evento de clique foi recebido.";
+});</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Preparar exemplo</button>
+                        <button class="demo-target" id="demo-action" type="button">Testar clique</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                    <p class="demo-feedback" id="demo-feedback" aria-live="polite"></p>
+                </div>
+                <p>O evento <code>input</code> é útil para acompanhar mudanças em campos de formulário. O evento <code>submit</code> permite validar um formulário antes de enviá-lo.</p>
+            </section>
+
+            <section aria-labelledby="window">
+                <h2 id="window">Eventos do navegador</h2>
+                <p>Para esperar que o documento esteja pronto, use <code>DOMContentLoaded</code>. Para redimensionamento ou rolagem, ouça <code>resize</code> ou <code>scroll</code> em <code>window</code>.</p>
+                <pre><code>document.addEventListener("DOMContentLoaded", () => {
+  console.log("HTML pronto para ser usado");
+});
+
+window.addEventListener("resize", () => {
+  console.log("A janela mudou de tamanho");
+});</code></pre>
+                <aside class="note"><strong>Sobre sair da página:</strong> use <code>beforeunload</code> somente quando houver alterações não salvas que possam ser perdidas. O navegador controla a mensagem exibida. Não dependa de <code>unload</code> para salvar dados ou fazer tarefas importantes, pois ele não é confiável em todos os dispositivos.</aside>
+            </section>
+
+            <section aria-labelledby="boas-praticas">
+                <h2 id="boas-praticas">Carregar o script</h2>
+                <p>Prefira manter o JavaScript em um arquivo separado e carregá-lo com <code>defer</code>. Assim, o HTML pode ser lido antes que o script tente selecionar elementos que ainda não existem.</p>
+                <pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_05/index.html"><span><span class="pager-label">Lição anterior</span>Arrays e objetos</span></a>
+                <a href="../JavaScript_07/index.html"><span><span class="pager-label">Próxima lição</span>Erros e assincronicidade</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

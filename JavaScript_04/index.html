@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda a declarar funções, receber parâmetros e retornar valores em JavaScript.">
+    <title>Funções | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html" aria-current="page">Funções</a>
+            <a href="../JavaScript_05/index.html">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / Funções</p>
+            <h1>Funções</h1>
+            <p class="lesson-intro">Uma função agrupa instruções para que você possa reutilizá-las. Ela pode receber dados, fazer um trabalho e devolver um resultado.</p>
+
+            <section aria-labelledby="declarar">
+                <h2 id="declarar">Declarar e chamar</h2>
+                <p>Declare uma função com <code>function</code> e execute-a chamando seu nome seguido de parênteses. O código dentro dela só roda quando a função é chamada.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Chame a função com nomes diferentes</span>
+                    <pre><code>function saudacao(nome) {
+  return "Olá, " + nome + "!";
+}
+
+console.log(saudacao("Lia"));
+console.log(saudacao("Ravi"));</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="parametros">
+                <h2 id="parametros">Parâmetros e retorno</h2>
+                <p>Parâmetros são os nomes usados na declaração; argumentos são os valores enviados ao chamar a função. <code>return</code> devolve um valor e encerra a execução da função.</p>
+                <pre><code>function somar(a, b) {
+  return a + b;
+}
+
+const total = somar(4, 6);
+console.log(total); // 10</code></pre>
+                <p>Se uma função não usa <code>return</code>, o resultado dela é <code>undefined</code>.</p>
+            </section>
+
+            <section aria-labelledby="arrow">
+                <h2 id="arrow">Funções de seta</h2>
+                <p>Uma função também pode ser escrita com a sintaxe de seta. Ela aparece bastante em callbacks e pode deixar funções pequenas mais diretas.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">A mesma ideia em duas sintaxes</span>
+                    <pre><code>function dobrar(numero) {
+  return numero * 2;
+}
+
+const triplicar = (numero) => numero * 3;
+
+console.log(dobrar(4));
+console.log(triplicar(4));</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="escopo">
+                <h2 id="escopo">Escopo</h2>
+                <p>Variáveis declaradas com <code>let</code> e <code>const</code> dentro de uma função pertencem àquele bloco e não podem ser acessadas de fora dele. Esse limite é chamado de escopo. Prefira passar os dados de que a função precisa por parâmetros, em vez de depender de variáveis globais.</p>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_03/index.html"><span><span class="pager-label">Lição anterior</span>Repetições</span></a>
+                <a href="../JavaScript_05/index.html"><span><span class="pager-label">Próxima lição</span>Arrays e objetos</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

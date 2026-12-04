@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aprenda a trabalhar com arrays, objetos e métodos comuns da linguagem JavaScript.">
+    <title>Arrays e objetos | JavaScript na prática</title>
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Voltar ao início">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal"><a href="../index.html#licoes">Todas as lições</a></nav>
+    </header>
+    <main class="lesson-layout">
+        <aside class="lesson-nav" aria-label="Lições do guia">
+            <p class="nav-heading">Trilha de aprendizagem</p>
+            <a href="../JavaScript_01/index.html">Fundamentos</a>
+            <a href="../JavaScript_02/index.html">Operadores e condições</a>
+            <a href="../JavaScript_03/index.html">Repetições</a>
+            <a href="../JavaScript_04/index.html">Funções</a>
+            <a href="../JavaScript_05/index.html" aria-current="page">Arrays e objetos</a>
+            <a href="../JavaScript_06/index.html">DOM e eventos</a>
+            <a href="../JavaScript_07/index.html">Erros e assincronicidade</a>
+            <a href="../JavaScript_08/index.html">Google Maps</a>
+        </aside>
+        <article class="lesson-content">
+            <p class="crumb"><a href="../index.html">Início</a> / Arrays e objetos</p>
+            <h1>Arrays e objetos</h1>
+            <p class="lesson-intro">Arrays guardam listas ordenadas. Objetos reúnem propriedades que descrevem uma mesma coisa.</p>
+
+            <section aria-labelledby="arrays">
+                <h2 id="arrays">Listas com arrays</h2>
+                <p>Crie um array com colchetes. Cada item tem um índice que começa em zero. A propriedade <code>length</code> informa quantos itens há na lista.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Leia e acrescente itens</span>
+                    <pre><code>const frutas = ["maçã", "pera"];
+
+frutas.push("uva");
+console.log(frutas[0]);
+console.log(frutas.length);
+console.log(frutas);</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="metodos">
+                <h2 id="metodos">Percorrer e transformar</h2>
+                <p><code>forEach</code> executa uma função para cada item. <code>map</code> cria um novo array transformando cada item; <code>filter</code> cria um novo array apenas com os itens que passam em uma condição.</p>
+                <pre><code>const precos = [10, 20, 30];
+const comDesconto = precos.map((preco) => preco * 0.9);
+const acimaDeDezoito = precos.filter((preco) => preco > 18);
+
+console.log(comDesconto);
+console.log(acimaDeDezoito);</code></pre>
+                <p>Esses métodos não alteram o array original; <code>map</code> e <code>filter</code> retornam outros arrays.</p>
+            </section>
+
+            <section aria-labelledby="objetos">
+                <h2 id="objetos">Dados com objetos</h2>
+                <p>Um objeto usa pares de propriedade e valor. Acesse uma propriedade com ponto, como <code>pessoa.nome</code>, ou com colchetes, como <code>pessoa["nome"]</code>.</p>
+                <div class="example-panel" data-ui="code-example">
+                    <span class="example-label">Leia e atualize propriedades</span>
+                    <pre><code>const pessoa = {
+  nome: "Lia",
+  idade: 28,
+  ativo: true
+};
+
+console.log(pessoa.nome);
+pessoa.idade = 29;
+console.log(pessoa.idade);</code></pre>
+                    <div class="example-actions">
+                        <button class="run-button" type="button" data-run>Executar exemplo</button>
+                        <output class="example-output" aria-live="polite">A saída aparecerá aqui.</output>
+                    </div>
+                </div>
+                <p>Use objetos quando os valores têm nomes e representam dados relacionados. Arrays e objetos podem conter outros arrays e objetos, formando estruturas mais completas.</p>
+            </section>
+
+            <nav class="lesson-pager" aria-label="Navegação entre lições">
+                <a href="../JavaScript_04/index.html"><span><span class="pager-label">Lição anterior</span>Funções</span></a>
+                <a href="../JavaScript_06/index.html"><span><span class="pager-label">Próxima lição</span>DOM e eventos</span></a>
+            </nav>
+        </article>
+    </main>
+    <footer class="site-footer lesson-footer">
+        <a class="footer-wordmark" href="../index.html">JavaScript na prática</a>
+        <p>Projeto de estudo de <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a>.</p>
+    </footer>
+</body>
+</html>

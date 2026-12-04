@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meus projetos do curso de JavaScript e anotações para consultar enquanto continuo aprendendo.">
+    <title>JavaScript na prática | projetos e anotações</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="index.html" aria-label="JavaScript na prática, página inicial">js<span>.</span></a>
+        <nav class="top-links" aria-label="Navegação principal">
+            <a href="#projetos">Projetos</a>
+            <a href="#licoes">Anotações</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="home-hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <h1 id="page-title"><span>Aprendendo</span><span>JavaScript</span></h1>
+                <p>Juntei os exercícios que fiz no curso e algumas anotações para lembrar do que aprendi.</p>
+                <a class="primary-link" href="#projetos">Ver meus projetos</a>
+            </div>
+            <p class="hero-note">Ainda estou aprendendo. Vou acrescentando coisas conforme avanço no curso.</p>
+        </section>
+
+        <section class="project-index page-section" id="projetos" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="projects-title">Projetos do curso</h2>
+                    <p>Exercícios que fiz para praticar o que estava aprendendo.</p>
+                </div>
+            </div>
+            <ol class="project-list">
+                <li>
+                    <a class="project-row" href="Projeto_01/index.html">
+                        <span class="project-title">Cronômetro com alarme</span>
+                        <span class="project-summary">Escolha minutos e segundos, inicie a contagem e ouça o alarme quando o tempo acabar.</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="project-row" href="Projeto_02/index.html">
+                        <span class="project-title">Vitrine e carrinho</span>
+                        <span class="project-summary">Veja os produtos do exercício e adicione itens ao carrinho.</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <section class="lesson-index page-section" id="licoes" aria-labelledby="lessons-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="lessons-title">Anotações</h2>
+                    <p>Assuntos que estudei e quero encontrar rápido quando precisar consultar.</p>
+                </div>
+                <label class="search-label" for="lesson-search">Buscar um assunto</label>
+                <input id="lesson-search" class="lesson-search" type="search" placeholder="Ex.: funções, eventos" autocomplete="off">
+            </div>
+            <ol class="lesson-list" id="lesson-list">
+                <li data-search="primeiros passos fundamentos variáveis tipos">
+                    <a class="lesson-row" href="JavaScript_01/index.html">
+                        <span class="lesson-title">Primeiros passos e valores</span>
+                        <span class="lesson-summary">O que é JavaScript, variáveis, tipos e comentários</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="operadores condições condicionais if switch">
+                    <a class="lesson-row" href="JavaScript_02/index.html">
+                        <span class="lesson-title">Operadores e condições</span>
+                        <span class="lesson-summary">Comparações, lógica e decisões no código</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="laços repetição for while loops">
+                    <a class="lesson-row" href="JavaScript_03/index.html">
+                        <span class="lesson-title">Repetições</span>
+                        <span class="lesson-summary">Use for, while e for...of para repetir tarefas</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="funções parâmetros retorno escopo">
+                    <a class="lesson-row" href="JavaScript_04/index.html">
+                        <span class="lesson-title">Funções</span>
+                        <span class="lesson-summary">Organize instruções com parâmetros e retornos</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="arrays objetos listas propriedades map filter">
+                    <a class="lesson-row" href="JavaScript_05/index.html">
+                        <span class="lesson-title">Arrays e objetos</span>
+                        <span class="lesson-summary">Agrupe listas de valores e dados relacionados</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="dom navegador eventos window document">
+                    <a class="lesson-row" href="JavaScript_06/index.html">
+                        <span class="lesson-title">DOM e eventos</span>
+                        <span class="lesson-summary">Encontre elementos e responda às ações da pessoa</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="erros depuração assincrono async await promises fetch boas práticas">
+                    <a class="lesson-row" href="JavaScript_07/index.html">
+                        <span class="lesson-title">Erros e código assíncrono</span>
+                        <span class="lesson-summary">Depure, trate falhas e aguarde operações</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li data-search="google maps api mapa marcador avançado importLibrary chave api">
+                    <a class="lesson-row" href="JavaScript_08/index.html">
+                        <span class="lesson-title">Google Maps com JavaScript</span>
+                        <span class="lesson-summary">Carregue a API e adicione um mapa com marcador arrastável</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ol>
+            <p class="empty-search" id="empty-search" hidden>Não achei esse assunto. Tente outra palavra.</p>
+        </section>
+
+        <section class="study-section page-section" id="sobre" aria-labelledby="study-title">
+            <h2 id="study-title">Um caderno em andamento</h2>
+            <div class="study-copy">
+                <p>Estou reunindo aqui o que faço durante o curso para conseguir voltar aos exemplos quando precisar. Os projetos são exercícios de aprendizado; ainda tenho bastante coisa para praticar e melhorar.</p>
+                <p>Para testar os exemplos das anotações, abra a lição e use o botão “Executar exemplo”. Também dá para abrir o Console do navegador e experimentar o código por conta própria.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-wordmark" href="index.html">JavaScript na prática</a>
+        <p>Feito por <a href="https://github.com/TecPlayBR" rel="me">@TecPlayBR</a> enquanto estudo JavaScript.</p>
+    </footer>
+</body>
+</html>
